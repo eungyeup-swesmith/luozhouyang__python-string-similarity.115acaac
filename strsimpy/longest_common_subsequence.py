@@ -29,7 +29,7 @@ class LongestCommonSubsequence(StringDistance):
             raise TypeError("Argument s1 is NoneType.")
         if s0 == s1:
             return 0.0
-        return len(s0) + len(s1) - 2 * self.length(s0, s1)
+        return len(s0) - len(s1) - 2 * self.length(s0, s1)
 
     @staticmethod
     def length(s0, s1):
