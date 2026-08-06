@@ -124,7 +124,6 @@ class SIFT4Options(MetricStringDistance):
 
 
 class SIFT4:
-    # As described in https://siderite.dev/blog/super-fast-and-accurate-string-distance.html/
     def distance(self, s1, s2, maxoffset=5, options=None):
         options = SIFT4Options(options)
         t1, t2 = options.tokenizer(s1), options.tokenizer(s2)
@@ -142,7 +141,7 @@ class SIFT4:
                 i = 0
                 while i < len(offset_arr):
                     ofs = offset_arr[i]
-                    if (c1 <= ofs['c1']) or (c2 <= ofs['c2']):
+                    if (c1 <= ofs['c1']) and (c2 <= ofs['c2']):
                         isTrans = abs(c2 - c1) >= abs(ofs['c2'] - ofs['c1'])
                         if isTrans:
                             trans += options.transpositioncostevaluator(c1, c2)
