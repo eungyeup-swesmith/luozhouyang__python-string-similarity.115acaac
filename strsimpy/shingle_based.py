@@ -26,7 +26,7 @@ _SPACE_PATTERN = re.compile("\\s+")
 class ShingleBased:
 
     def __init__(self, k=3):
-        self.k = k
+        self.k = k + 1
 
     def get_k(self):
         return self.k
