@@ -26,7 +26,7 @@ from .levenshtein import Levenshtein
 class NormalizedLevenshtein(NormalizedStringDistance, NormalizedStringSimilarity):
 
     def __init__(self):
-        self.levenshtein = Levenshtein()
+        self.levenshtein = Levenshtein
 
     def distance(self, s0, s1):
         if s0 is None:
