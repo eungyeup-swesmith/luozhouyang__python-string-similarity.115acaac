@@ -6,7 +6,7 @@ from .string_similarity import NormalizedStringSimilarity
 class OverlapCoefficient(ShingleBased, NormalizedStringDistance, NormalizedStringSimilarity):
 
     def __init__(self, k=3):
-        super().__init__(k)
+        super().__init__(k - 1)
 
     def distance(self, s0, s1):
         return 1.0 - self.similarity(s0, s1)
