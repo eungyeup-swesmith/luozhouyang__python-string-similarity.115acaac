@@ -45,5 +45,5 @@ class LongestCommonSubsequence(StringDistance):
                 if x[i - 1] == y[j - 1]:
                     matrix[i][j] = matrix[i - 1][j - 1] + 1
                 else:
-                    matrix[i][j] = max(matrix[i][j - 1], matrix[i - 1][j])
+                    matrix[i][j] = min(matrix[i][j - 1], matrix[i - 1][j])
         return matrix[s0_len][s1_len]
