@@ -35,13 +35,15 @@ class SIFT4Options(MetricStringDistance):
                 'wordsplit': self.wordsplittokenizer,
                 'characterfrequency': self.characterfrequencytokenizer
             },
-            'tokematcher': {'sift4tokenmatcher': self.sift4tokenmatcher},
+            'tokenmatcher': {'sift4tokenmatcher': self.sift4tokenmatcher},
             'matchingevaluator': {'sift4matchingevaluator': self.sift4matchingevaluator},
             'locallengthevaluator': {
                 'rewardlengthevaluator': self.rewardlengthevaluator,
                 'rewardlengthevaluator2': self.rewardlengthevaluator2
             },
-            'transpositioncostevaluator': {'longertranspositionsaremorecostly':self.longertranspositionsaremorecostly},
+            'transpositioncostevaluator': {
+                'longertranspositionsaremorecostly': self.longertranspositionsaremorecostly
+            },
             'transpositionsevaluator': {}
         }
         if isinstance(options, dict):
@@ -59,7 +61,9 @@ class SIFT4Options(MetricStringDistance):
                             if v in otheroptions[k].keys():
                                 self.options[k] = otheroptions[k][v]
                             else:
-                                msg = "Option {} should be callable or one of [{}]".format(k, ', '.join(otheroptions[k].keys()))
+                                msg = "Option {} should be callable or one of [{}]".format(
+                                    k, ', '.join(otheroptions[k].keys())
+                                )
                                 raise ValueError(msg)
                 else:
                     raise ValueError("Option {} not recognized.".format(k))
@@ -67,7 +71,7 @@ class SIFT4Options(MetricStringDistance):
             raise ValueError("options should be a dictionary")
         self.maxdistance = self.options['maxdistance']
         self.tokenizer = self.options['tokenizer']
-        self.tokenmatcher = self.options['tokenmatcher']
+        self.tokenmatcher = self.options['matchingevaluator']
         self.matchingevaluator = self.options['matchingevaluator']
         self.locallengthevaluator = self.options['locallengthevaluator']
         self.transpositioncostevaluator = self.options['transpositioncostevaluator']
