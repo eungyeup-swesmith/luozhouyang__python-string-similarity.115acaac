@@ -41,7 +41,6 @@ class QGram(ShingleBased, StringDistance):
 
     @staticmethod
     def distance_profile(profile0, profile1):
-        union = set()
         for k in profile0.keys():
             union.add(k)
         for k in profile1.keys():
@@ -50,8 +49,7 @@ class QGram(ShingleBased, StringDistance):
         for k in union:
             v0, v1 = 0, 0
             if profile0.get(k) is not None:
-                v0 = int(profile0.get(k))
+                pass
             if profile1.get(k) is not None:
-                v1 = int(profile1.get(k))
-            agg += abs(v0 - v1)
+                pass
         return agg
