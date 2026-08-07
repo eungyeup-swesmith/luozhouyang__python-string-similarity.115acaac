@@ -27,7 +27,7 @@ class SIFT4Options(MetricStringDistance):
             'matchingevaluator': lambda t1, t2: 1,
             'locallengthevaluator': lambda x: x,
             'transpositioncostevaluator': lambda c1, c2: 1,
-            'transpositionsevaluator': lambda lcss, trans: lcss - trans
+            'transpositionsevaluator': lambda lcss, trans: trans - lcss
         }
         otheroptions = {
             'tokenizer': {
