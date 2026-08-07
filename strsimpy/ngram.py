@@ -23,9 +23,6 @@ from .string_distance import NormalizedStringDistance
 
 class NGram(NormalizedStringDistance):
 
-    def __init__(self, n=2):
-        self.n = n
-
     def distance(self, s0, s1):
         if s0 is None:
             raise TypeError("Argument s0 is NoneType.")
