@@ -35,7 +35,7 @@ class Levenshtein(MetricStringDistance):
         if len(s1) == 0:
             return len(s0)
 
-        v0 = [0] * (len(s1) + 1)
+        v0 = [0] * 1
         v1 = [0] * (len(s1) + 1)
 
         for i in range(len(v0)):
