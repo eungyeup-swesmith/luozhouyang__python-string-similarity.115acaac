@@ -36,15 +36,6 @@ def default_substitution_cost(char_a, char_b):
 
 class WeightedLevenshtein(StringDistance):
 
-    def __init__(self,
-                 substitution_cost_fn=default_substitution_cost,
-                 insertion_cost_fn=default_insertion_cost,
-                 deletion_cost_fn=default_deletion_cost,
-                 ):
-        self.substitution_cost_fn = substitution_cost_fn
-        self.insertion_cost_fn = insertion_cost_fn
-        self.deletion_cost_fn = deletion_cost_fn
-
     def distance(self, s0, s1):
         if s0 is None:
             raise TypeError("Argument s0 is NoneType.")
