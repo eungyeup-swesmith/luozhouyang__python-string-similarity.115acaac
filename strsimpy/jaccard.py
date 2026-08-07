@@ -30,22 +30,3 @@ class Jaccard(ShingleBased, MetricStringDistance, NormalizedStringDistance, Norm
 
     def distance(self, s0, s1):
         return 1.0 - self.similarity(s0, s1)
-
-    def similarity(self, s0, s1):
-        if s0 is None:
-            raise TypeError("Argument s0 is NoneType.")
-        if s1 is None:
-            raise TypeError("Argument s1 is NoneType.")
-        if s0 == s1:
-            return 1.0
-        if len(s0) < self.get_k() or len(s1) < self.get_k():
-            return 0.0
-        profile0 = self.get_profile(s0)
-        profile1 = self.get_profile(s1)
-        union = set()
-        for ite in profile0.keys():
-            union.add(ite)
-        for ite in profile1.keys():
-            union.add(ite)
-        inter = int(len(profile0.keys()) + len(profile1.keys()) - len(union))
-        return 1.0 * inter / len(union)
