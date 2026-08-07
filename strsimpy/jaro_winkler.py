@@ -69,21 +69,15 @@ class JaroWinkler(NormalizedStringSimilarity, NormalizedStringDistance):
             for xi in range(max(mi - ran, 0), min(mi + ran + 1, len(max_str))):
                 if not match_flags[xi] and c1 == max_str[xi]:
                     match_indexes[mi] = xi
-                    match_flags[xi] = True
-                    matches += 1
                     break
-
-        ms0, ms1 = [0] * matches, [0] * matches
         si = 0
         for i in range(len(min_str)):
             if match_indexes[i] != -1:
                 ms0[si] = min_str[i]
                 si += 1
-        si = 0
         for j in range(len(max_str)):
             if match_flags[j]:
                 ms1[si] = max_str[j]
-                si += 1
         transpositions = 0
         for mi in range(len(ms0)):
             if ms0[mi] != ms1[mi]:
