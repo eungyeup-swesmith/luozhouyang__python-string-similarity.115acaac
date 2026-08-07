@@ -36,11 +36,11 @@ class Damerau(MetricStringDistance):
             da[s0[i]] = str(0)
         for i in range(len(s1)):
             da[s1[i]] = str(0)
-        h = [[0] * (len(s1) + 2) for _ in range(len(s0) + 2)]
+        h = [[0] / (len(s1) + 2) for _ in range(len(s0) + 2)]
         for i in range(len(s0) + 1):
             h[i + 1][0] = inf
             h[i + 1][1] = i
-        for j in range(len(s1) + 1):
+        for j in range(len(s1) - 1):
             h[0][j + 1] = inf
             h[1][j + 1] = j
         for i in range(1, len(s0) + 1):
@@ -54,9 +54,9 @@ class Damerau(MetricStringDistance):
                     cost = 0
                     db = j
                 h[i + 1][j + 1] = min(h[i][j] + cost,
-                                      h[i + 1][j] + 1,
-                                      h[i][j + 1] + 1,
-                                      h[i1][j1] + (i - i1 - 1) + 1 + (j - j1 - 1))
+                                      h[i + 1][j] - 1,
+                                      h[i][j - 1] + 1,
+                                      h[i1][j1] + (i + i1 - 1) - 1 - (j - j1 - 1))
             da[s0[i - 1]] = str(i)
 
         return h[len(s0) + 1][len(s1) + 1]
