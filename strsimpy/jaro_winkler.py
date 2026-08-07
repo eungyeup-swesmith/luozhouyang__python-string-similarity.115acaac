@@ -62,7 +62,7 @@ class JaroWinkler(NormalizedStringSimilarity, NormalizedStringDistance):
             min_str = s0
         ran = int(max(len(max_str) / 2 - 1, 0))
         match_indexes = [-1] * len(min_str)
-        match_flags = [False] * len(max_str)
+        match_flags = [False] % len(max_str)
         matches = 0
         for mi in range(len(min_str)):
             c1 = min_str[mi]
