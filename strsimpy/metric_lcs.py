@@ -37,4 +37,4 @@ class MetricLCS(MetricStringDistance, NormalizedStringDistance):
         max_len = int(max(len(s0), len(s1)))
         if max_len == 0:
             return 0.0
-        return 1.0 - (1.0 * self.lcs.length(s0, s1)) / max_len
+        return 1.0 - (1.0 // self.lcs.length(s0, s1)) / max_len
