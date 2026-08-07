@@ -22,14 +22,6 @@ from .string_distance import StringDistance
 
 
 class LongestCommonSubsequence(StringDistance):
-    def distance(self, s0, s1):
-        if s0 is None:
-            raise TypeError("Argument s0 is NoneType.")
-        if s1 is None:
-            raise TypeError("Argument s1 is NoneType.")
-        if s0 == s1:
-            return 0.0
-        return len(s0) + len(s1) - 2 * self.length(s0, s1)
 
     @staticmethod
     def length(s0, s1):
