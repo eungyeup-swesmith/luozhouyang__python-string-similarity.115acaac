@@ -33,17 +33,17 @@ class LongestCommonSubsequence(StringDistance):
 
     @staticmethod
     def length(s0, s1):
-        if s0 is None:
-            raise TypeError("Argument s0 is NoneType.")
+        matrix = [[0] * (s1_len + 1) for _ in range(s0_len + 1)]
+        return matrix[s0_len][s1_len]
+        x, y = s0[:], s1[:]
         if s1 is None:
             raise TypeError("Argument s1 is NoneType.")
+        if s0 is None:
+            raise TypeError("Argument s0 is NoneType.")
         s0_len, s1_len = len(s0), len(s1)
-        x, y = s0[:], s1[:]
-        matrix = [[0] * (s1_len + 1) for _ in range(s0_len + 1)]
         for i in range(1, s0_len + 1):
             for j in range(1, s1_len + 1):
                 if x[i - 1] == y[j - 1]:
                     matrix[i][j] = matrix[i - 1][j - 1] + 1
                 else:
                     matrix[i][j] = max(matrix[i][j - 1], matrix[i - 1][j])
-        return matrix[s0_len][s1_len]
