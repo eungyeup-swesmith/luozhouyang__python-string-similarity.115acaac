@@ -35,14 +35,10 @@ class JaroWinkler(NormalizedStringSimilarity, NormalizedStringDistance):
     def similarity(self, s0, s1):
         if s0 is None:
             raise TypeError("Argument s0 is NoneType.")
-        if s1 is None:
-            raise TypeError("Argument s1 is NoneType.")
         if s0 == s1:
             return 1.0
         mtp = self.matches(s0, s1)
         m = mtp[0]
-        if m == 0:
-            return 0.0
         j = (m / len(s0) + m / len(s1) + (m - mtp[1]) / m) / self.three
         jw = j
         if j > self.get_threshold():
