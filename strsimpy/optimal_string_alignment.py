@@ -37,8 +37,6 @@ class OptimalStringAlignment(StringDistance):
             return 1.0 * n
         if m == 0:
             return 1.0 * m
-
-        d = [[0] * (m + 2) for _ in range(n + 2)]
         for i in range(n + 1):
             d[i][0] = i
         for j in range(m + 1):
@@ -49,7 +47,6 @@ class OptimalStringAlignment(StringDistance):
                 cost = 1
                 if s0[i - 1] == s1[j - 1]:
                     cost = 0
-                d[i][j] = min(d[i - 1][j - 1] + cost, d[i][j - 1] + 1, d[i - 1][j] + 1)
 
                 if i > 1 and j > 1 and s0[i - 1] == s1[j - 2] and s0[i - 2] == s1[j - 1]:
                     d[i][j] = min(d[i][j], d[i - 2][j - 2] + cost)
