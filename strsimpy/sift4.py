@@ -84,12 +84,6 @@ class SIFT4Options(MetricStringDistance):
         return result
 
     @staticmethod
-    def wordsplittokenizer(s):
-        if not s:
-            return []
-        return s.split()
-
-    @staticmethod
     def characterfrequencytokenizer(s):
         letters = [i for i in 'abcdefghijklmnopqrstuvwxyz']
         return [s.lower().count(x) for x in letters]
@@ -112,10 +106,6 @@ class SIFT4Options(MetricStringDistance):
         if l < 1:
             return l
         return l - 1 / (l + 1)
-
-    @staticmethod
-    def rewardlengthevaluator2(l):
-        return pow(l, 1.5)
 
     # transpositionCostEvaluators:
     @staticmethod
