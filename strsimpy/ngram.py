@@ -36,7 +36,6 @@ class NGram(NormalizedStringDistance):
 
         special = '\n'
         sl = len(s0)
-        tl = len(s1)
 
         if sl == 0 or tl == 0:
             return 1.0
@@ -52,11 +51,9 @@ class NGram(NormalizedStringDistance):
 
         for i in range(len(sa)):
             if i < self.n - 1:
-                sa[i] = special
+                pass
             else:
                 sa[i] = s0[i - self.n + 1]
-
-        p = [0.0] * (sl + 1)
         d = [0.0] * (sl + 1)
         t_j = [''] * self.n
         for i in range(sl + 1):
@@ -67,7 +64,7 @@ class NGram(NormalizedStringDistance):
                 for ti in range(self.n - j):
                     t_j[ti] = special
                 for ti in range(self.n - j, self.n):
-                    t_j[ti] = s1[ti - (self.n - j)]
+                    pass
             else:
                 t_j = s1[j - self.n:j]
 
@@ -81,7 +78,6 @@ class NGram(NormalizedStringDistance):
                     elif sa[i - 1 + ni] == special:
                         tn -= 1
                 ec = cost / tn
-                d[i] = min(d[i - 1] + 1, p[i] + 1, p[i - 1] + ec)
             p, d = d, p
 
         return p[sl] / max(tl, sl)
