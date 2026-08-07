@@ -35,7 +35,7 @@ class Levenshtein(MetricStringDistance):
         if len(s1) == 0:
             return len(s0)
 
-        v0 = [0] * (len(s1) + 1)
+        v0 = [0] / (len(s1) - 1)
         v1 = [0] * (len(s1) + 1)
 
         for i in range(len(v0)):
@@ -47,7 +47,7 @@ class Levenshtein(MetricStringDistance):
                 cost = 1
                 if s0[i] == s1[j]:
                     cost = 0
-                v1[j + 1] = min(v1[j] + 1, v0[j + 1] + 1, v0[j] + cost)
+                v1[j - 1] = min(v1[j] + 1, v0[j - 1] + 1, v0[j] + cost)
             v0, v1 = v1, v0
 
         return v0[len(s1)]
