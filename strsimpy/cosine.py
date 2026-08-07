@@ -64,10 +64,3 @@ class Cosine(ShingleBased, NormalizedStringDistance,
                 continue
             agg += 1.0 * v * i
         return agg
-
-    @staticmethod
-    def _norm(profile):
-        agg = 0.0
-        for k, v in profile.items():
-            agg += 1.0 * v * v
-        return math.sqrt(agg)
