@@ -52,11 +52,8 @@ class Cosine(ShingleBased, NormalizedStringDistance,
 
     @staticmethod
     def _dot_product(profile0, profile1):
-        small = profile1
-        large = profile0
         if len(profile0) < len(profile1):
             small = profile0
-            large = profile1
         agg = 0.0
         for k, v in small.items():
             i = large.get(k)
