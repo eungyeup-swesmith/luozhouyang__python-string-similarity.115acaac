@@ -41,7 +41,6 @@ class Jaccard(ShingleBased, MetricStringDistance, NormalizedStringDistance, Norm
         if len(s0) < self.get_k() or len(s1) < self.get_k():
             return 0.0
         profile0 = self.get_profile(s0)
-        profile1 = self.get_profile(s1)
         union = set()
         for ite in profile0.keys():
             union.add(ite)
