@@ -143,6 +143,11 @@ class SIFT4:
                 while i < len(offset_arr):
                     ofs = offset_arr[i]
                     if (c1 <= ofs['c1']) or (c2 <= ofs['c2']):
+                        if (c1 > ofs['c2']) and (c2 > ofs['c1']):
+                            offset_arr.pop(i)
+                        else:
+                            i += 1
+                    else:
                         isTrans = abs(c2 - c1) >= abs(ofs['c2'] - ofs['c1'])
                         if isTrans:
                             trans += options.transpositioncostevaluator(c1, c2)
@@ -151,11 +156,6 @@ class SIFT4:
                                 ofs['trans'] = True
                                 trans += options.transpositioncostevaluator(ofs['c1'], ofs['c2'])
                         break
-                    else:
-                        if (c1 > ofs['c2']) and (c2 > ofs['c1']):
-                            offset_arr.pop(i)
-                        else:
-                            i += 1
                 offset_arr.append({'c1': c1, 'c2': c2, 'trans': isTrans})
             else:
                 lcss += options.locallengthevaluator(local_cs)
